@@ -1,0 +1,129 @@
+Advanced CRUD with Relationships, Validation & UX
+
+
+#Research and explain in your own words:
+
+ #Eloquent Relationships
+
+Eloquent relationships describe how tables in the database are connected to each other and allow Laravel to work with these connections using clean, readable PHP code instead of complex SQL queries.
+
+
+#One to Many Relationship
+one recored in table can be related to many records in another table 
+
+example: one category have many products 
+
+#hasMany and belongsTo 
+these two methods are used together to define one to many relationship with foreign key in the table 
+owns beLongsTo
+
+
+#How foreign keys work
+A foreign key is a column in one table that references the primary key of another table
+It creates the actual connection between tables at the database level.
+
+#$request->validate()
+To make sure that the data meets certain conditions before being processed.
+and to make sure that data is valid before saving it in the database.
+
+#What happens when a record is not found?
+-when the application tries to retrieve a record from the database that does not exist , Laravel handles this in two main ways :
+
+1- if record does not exist returns null , you must manually check 
+if(!$user){abort(404)}
+
+2- if record not found Laravel automatically throws a 404 error 
+$user= User::findOrFail($id);
+
+
+result that is a abort and find == findOrFail.
+
+#Difference between delete and soft delete?
+Soft delete-> It is a way to remove a record from the user interface without actually deleting it from the database. (hidden not removed)
+
+delete-> The record is completely removed from both the user interface and the database, and it cannot be recovered.
+
+#Why soft delete is useful?
+is useful because it allows us to retrieve data later if we change our decision.
+
+
+#Why pagination is needed?
+Pagination is needed because it helps manage large amounts of data by breaking them into smaller, more manageable pages.
+
+#How search improves usability?
+by allowing users to find specific information without browsing through many pages , it saves time and effort .
+
+
+#What flash messages are?
+-Flash messages are short, temporary messages shown to users after an action is performed , they are used to give feedback such as success , error or warning messages .
+
+
+#How they work in Laravel?
+- in Laravel , flash messages are stored in session and are available for the next request only .
+
+#Why confirmation before delete is important?
+- because maybe the delete button pressed by mistake , and because the delete is a very crucial action , we should make sure that the user really wants to remove this item.
+
+
+
+#####Part 3######
+
+#Why this relationship type is correct?
+-I used manytomany relationship because tutor can have many subjects 
+and subjects can have many tutors .
+
+
+#Which table contains the foreign key?
+pivot table is created and its contain a foreign key from both subjects and tutors tables
+
+
+#Which HTTP method is used for each route?
+#How route parameters reach the controller?
+
+- index : HTTP method is get ,(no data)
+- create : HTTP method is get ,(no data)
+- store :  HTTP method is post , data delivered by $request obj to the controller and stored in the database
+- edit:  HTTP method is get , data from url (the id of the subject passed by url to the controller that fetch it from the database)
+
+- update:  HTTP method is put , updated data delivered by $request obj to the controller and stored in the database
+
+- destroy: HTTP method is delete , id from url to delete subject from the database
+
+
+
+
+
+#Why validation is important?
+
+Validation is important to ensure data is correct and protected from errors or attacks.
+If validation fails, Laravel redirects back with error messages and keeps the entered data.
+
+#What happens if validation fails?
+If validation fails, the form is not submitted, Laravel redirects back to the previous page, shows error messages, and preserves the user’s input.
+
+
+
+
+#How Laravel decides to show error pages?
+-Laravel shows an error page when an exception occurs (like 404, 500, or validation errors). It checks the type of exception and uses the error views in resources/views/errors or the default error pages
+
+#Why we hide technical errors from users?
+-Technical errors are hidden to protect sensitive information, prevent security risks, and give users a friendly message instead of confusing or unsafe details about the system.
+
+
+#- How `dd()` helped you
+- Why it must not remain in production
+
+dd() (dump and die) helps you inspect variables and debug by showing their content immediately.
+
+It must not remain in production because it stops the app and can expose sensitive data to users.
+
+
+# Why confirmation is important?
+to make sure that the user want to remove this item , because delete its a crucial action it must confirmed .
+
+# How this improves user experience?
+This improves user experience by preventing accidental deletions, giving users a chance to confirm their action before losing important data.
+
+
+
